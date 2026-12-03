@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* Scoped 3D Hero Stage Animation */
+.v-stage {
+  --v-leaf: #8fae5b;
+  --v-gold: #cdb07a;
+  --v-cream: #eee8d5;
+  perspective: 1300px;
+  height: min(72vh, 640px);
+  min-height: 400px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.v-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(78%, 520px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(143, 174, 91, 0.4),
+    rgba(205, 176, 122, 0.3),
+    rgba(143, 174, 91, 0.08),
+    rgba(143, 174, 91, 0.4)
+  );
+  filter: blur(70px);
+  opacity: 0.75;
+  animation: v-blob 18s linear infinite;
+  pointer-events: none;
+}
+
+.v-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 46%;
+  height: 26px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(143, 174, 91, 0.55), transparent);
+  filter: blur(8px);
+  animation: v-pulse 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes v-blob {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes v-pulse {
+  50% {
+    scale: 0.7 0.8;
+    opacity: 0.55;
+  }
+}
+
+.v-obj {
+  position: relative;
+  width: min(230px, 46vw);
+  --w: min(230px, 46vw);
+  aspect-ratio: 1 / 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.v-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(205, 176, 122, 0.45);
+  box-shadow: 0 42px 80px -20px rgba(16, 28, 18, 0.5),
+    0 0 70px -10px rgba(143, 174, 91, 0.35);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.v-main {
+  transition: opacity 0.8s ease, scale 0.8s ease, rotate 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.v-mini {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1 / 2;
+  transition: opacity 0.8s ease, scale 0.8s ease, rotate 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(205, 176, 122, 0.4);
+  box-shadow: 0 26px 46px -10px rgba(16, 28, 18, 0.45);
+  will-change: transform;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.v-mini.t {
+  left: -34%;
+  top: 6%;
+}
+
+.v-mini.s {
+  right: -30%;
+  bottom: 2%;
+}
+
+.v-sw {
+  opacity: 0;
+  scale: 0.9;
+  rotate: y 80deg;
+}
+
+.v-face::after,
+.v-mini::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.3) 49%,
+    transparent 60%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  animation: v-shine 6s ease-in-out infinite;
+}
+
+@keyframes v-shine {
+  0%,
+  50% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: -70% 0;
+  }
+}
+
+.v-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  margin: -75% 0 0 -75%;
+  border-radius: 50%;
+  border: 1px solid rgba(205, 176, 122, 0.55);
+  transform: rotateX(74deg) translateZ(-20px);
+  animation: v-spin 18s linear infinite;
+  pointer-events: none;
+}
+
+.v-ring.b {
+  width: 118%;
+  margin: -59% 0 0 -59%;
+  border-color: rgba(143, 174, 91, 0.55);
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+.v-ring::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--v-gold);
+  box-shadow: 0 0 18px var(--v-gold);
+}
+
+@keyframes v-spin {
+  to {
+    transform: rotateX(74deg) translateZ(-20px) rotateZ(360deg);
+  }
+}
+
+.v-orb {
+  position: absolute;
+  left: 50%;
+  top: var(--t);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: v-orb var(--s) linear infinite;
+  pointer-events: none;
+}
+
+.v-orb i {
+  position: absolute;
+  width: var(--z);
+  aspect-ratio: 1;
+  margin: calc(var(--z) / -2);
+  border-radius: 50%;
+  transform: translateX(calc(var(--w) * var(--k)));
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.95),
+    rgba(214, 236, 170, 0.35) 42%,
+    rgba(143, 174, 91, 0.12)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 22px rgba(190, 220, 130, 0.45);
+}
+
+@keyframes v-orb {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.v-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  translate: -50% 0;
+  transform: translateZ(90px);
+  padding: 9px 18px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #fffdf7;
+  background: rgba(52, 69, 45, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(205, 176, 122, 0.42);
+  box-shadow: 0 10px 26px rgba(52, 69, 45, 0.18);
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.v-tag.v-sw {
+  opacity: 0;
+  scale: 1;
+  rotate: none;
+}
+
+@media (max-width: 820px) {
+  .v-stage {
+    height: 54vh;
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-stage::before,
+  .v-stage::after,
+  .v-face::after,
+  .v-mini::after,
+  .v-orb,
+  .v-ring {
+    animation: none;
+  }
+}

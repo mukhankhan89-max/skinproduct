@@ -1,0 +1,6 @@
+{
+  "name": "VERDÉLLE - Luxury Botanical Skincare",
+  "description": "An international premium botanical skincare e-commerce website with AI shopping assistant, product collections, and WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
